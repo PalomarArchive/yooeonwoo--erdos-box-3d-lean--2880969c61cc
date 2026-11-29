@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Three-Dimensional Erdős Box Problem Has Exponent 11/4 in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of the main results of Dean Menezes,
+    "The Three-Dimensional Erdős Box Problem Has Exponent 11/4" (arXiv:2609.22381). Let z(n) be
+    the maximum number of edges of a tripartite 3-uniform hypergraph with n vertices in each part
+    and no copy of K_{2,2,2}^{(3)} (a box). The formalization proves Theorem 1.1 (for each
+    q = 2^m there is a box-free hypergraph with q^4 vertices in each part and q^11 edges), the
+    explicit lower bound z(n) > (n/16)^(11/4) for every n >= 1, the upper bound of Erdős (1964)
+    in the explicit form z(n) <= 4 n^(11/4), Corollary 1.2 (z(n) = Theta(n^(11/4))), and
+    Corollary 4.1 (z(n, K_{2,2,t}^{(3)}) = Theta_t(n^(11/4)) for each fixed t >= 2). The
+    construction follows the paper: K = F_{q^3} over k = F_q, the power map
+    tau(s) = s^(q^2 - q + 1), the pairwise skew finite-difference lines of Theorem 2.1, and the
+    coplanarity Lemma 3.2. The upper bound is proved from scratch by Erdős's double counting
+    with the Cauchy–Schwarz and Jensen inequalities, in the form |H|^4 <= (t + 2) n^11 for every
+    K_{2,2,t}^{(3)}-free subset H of [n]^3.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C65", "05D05", "05B25", "12E20"]
+
+sources:
+  - title: "The Three-Dimensional Erdős Box Problem Has Exponent 11/4"
+    authors:
+      - "Dean Menezes"
+    id: "arxiv:2609.22381"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.22381"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2609.22381 [math.CO] (2026). Theorem 1.1 (the construction of the box-free
+      hypergraph H_q), Theorem 2.1 (the finite-difference lines), Construction 3.1, Lemma 3.2
+      (coplanar points), Corollary 1.2 (z(n) = Theta(n^(11/4))) and Corollary 4.1 (asymmetric
+      boxes K_{2,2,t}^{(3)}) are formalized following the proofs of the paper. The upper bound
+      that the paper cites from Erdős (1964) is proved in this repository as well, so no
+      result is assumed from the literature.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On extremal problems of graphs and generalized graphs"
+    authors:
+      - "Paul Erdős"
+    id: "doi:10.1007/BF02759942"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02759942"
+    relationship: "adapts"
+    note: >-
+      Israel J. Math. 2 (1964), 183-190. Theorem 1 gives the upper bound
+      O(n^(r - 1/l^(r-1))) for r-partite r-uniform hypergraphs without K^{(r)}(l, ..., l). Only
+      the case r = 3 with forbidden K_{2,2,t}^{(3)} (the box is t = 2) is formalized, by
+      Erdős's double counting unrolled for uniformity 3: Cauchy–Schwarz twice inside each link
+      graph (the Kővári–Sós–Turán step), Jensen's inequality over the third coordinate, and
+      the K_{2,2,t}^{(3)}-freeness to bound the number of common neighbours. Counting ordered
+      tuples instead of unordered ones yields the explicit inequality |H|^4 <= (t + 2) n^11.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves, without sorry, native_decide, or custom axioms, all five compared theorems:
+    ErdosBox3D.erdos_box_3d_construction (Theorem 1.1: for q = 2^m a box-free subset of
+    Fin (q^4) x Fin (q^4) x Fin (q^4) with q^11 elements), ErdosBox3D.erdos_box_3d_lower_bound
+    ((n/16)^(11/4) < z n for n >= 1), ErdosBox3D.erdos_box_3d_upper_bound (z n <= C n^(11/4)
+    for a constant C > 0 and all n >= 1; proved with C = 4), ErdosBox3D.erdos_box_3d_theta
+    (Corollary 1.2 with explicit constants) and ErdosBox3D.erdos_box_3d_asymmetric
+    (Corollary 4.1: two-sided bounds for zAsym t n for every t >= 2). Erdős's general
+    Theorem 1 for arbitrary uniformity r and the open questions of Section 4.2 of the paper are
+    not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction:
+        Claude Fable 5.2 read the LaTeX source of the paper and wrote the complete 1,112-line
+        development from scratch in Lean 4 / Mathlib, iterating against the Lean compiler: the
+        definitions, the abstract algebraic core (Theorem 2.1 and Lemma 3.2 for a field of
+        characteristic two with an endomorphism phi satisfying phi^3 = id), the finite-field
+        model F_q inside F_{q^3} with the edge count, Erdős's double-counting upper bound, and
+        the five final theorems;
+        task specification, coordination, audit, Lean 4.35.0-rc2 packaging review,
+        and submission by Eonwoo Yoo.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac"
+      prompting_notes: >-
+        The human maintainer supplied the paper's LaTeX source, the exact list of definitions and
+        compared theorem statements to formalize, the PalomarTemplate repository conventions,
+        and the zero-sorry, standard-axiom and unconditional-upper-bound constraints (the bound
+        of Erdős had to be proved rather than assumed). The agent chose the proof architecture
+        and reported every deviation from the paper's argument.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by the Lean 4
+    kernel (lake build), leanchecker, a standard-axiom audit of every compared theorem, and
+    lake comparator with the toolchain's bundled NanoDa and con-ron kernels.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Corollaries 1.2 and 4.1 are stated with explicit constants valid for every
+    n >= 1 (c1 = 16^(-11/4), c2 = 4, respectively c2 = t + 2) rather than asymptotically; this
+    implies the Theta statements of the paper. (2) The vertex classes are Fin n, z n is the
+    supremum of the cardinalities of the box-free finite subsets of Fin n x Fin n x Fin n, and
+    zAsym t n is the analogous quantity for K_{2,2,t}^{(3)}; the hypergraph H_q on
+    (K x k)^3 is transported to Fin (q^4)^3 along a bijection. (3) The explicit lower bound
+    z(n) > (n/16)^(11/4) from the proof of Corollary 1.2 and the Erdős upper bound are stated
+    as separate theorems. No hypothesis was added to any statement of the paper.
+    Proofs. (4) The algebra of Sections 2 and 3 is carried out for an abstract field K of
+    characteristic two with an endomorphism phi satisfying phi^3 = id and a map tau satisfying
+    tau(a) phi(a) = a phi(phi(a)); it is instantiated with K = F_{q^3}, phi(x) = x^q and
+    tau(s) = s^(q^2 - q + 1), where k = F_q is Mathlib's GaloisField 2 m, K is its cubic
+    extension FiniteField.Extension, and the trace is Algebra.trace. (5) In Lemma 3.2 the
+    affine plane is given as {x | Tr(x D) = rho} with D != 0, which is the form in which it
+    arises in the proof of Theorem 1.1, and the dimension count dim_k K = 3 (three vectors in
+    a plane through the origin are linearly dependent) is replaced by an explicit Cramer's rule
+    computation with the same content. (6) In Theorem 2.1 the condition "lambda in k" is
+    expressed as phi(lambda) = lambda (for the concrete fields the two are equivalent by
+    ErdosBox3D.φ_eq_self_iff_mem_range); the closing remark that the lines partition K and
+    that no affine plane contains two of them is used only through Lemma 3.2 and is not
+    stated separately. (7) The upper bound counts ordered tuples,
+    which gives |H|^4 <= (t + 2) n^11 with no lower-order terms; only uniformity r = 3 of
+    Erdős's Theorem 1 is covered.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer: the Lean statements were compared with the
+    LaTeX source of the paper, and the development was verified mechanically with Lean 4
+    kernel checks, leanchecker, a standard-axiom audit, and lake comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "ErdosBox3D"
+  statements:
+    - source: "Menezes (2026), Theorem 1.1"
+      lean: "ErdosBox3D.erdos_box_3d_construction"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For m, q with q = 2^m there is a finite set H of triples in
+        Fin (q^4) x Fin (q^4) x Fin (q^4) that is box-free (ErdosBox3D.IsBoxFree) and has
+        exactly q^11 elements. Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+    - source: "Menezes (2026), proof of Corollary 1.2 (explicit lower bound)"
+      lean: "ErdosBox3D.erdos_box_3d_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every n >= 1, (n/16)^(11/4) < z n, exactly the inequality
+        z(n) >= q^11 > (n/16)^(11/4) obtained in the paper with q = 2^floor(log_16 n).
+    - source: "Erdős (1964), Theorem 1, case r = 3, l = 2 (cited in Menezes, Corollary 1.2)"
+      lean: "ErdosBox3D.erdos_box_3d_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        There is C > 0 with z n <= C n^(11/4) for all n >= 1. Proved from scratch (C = 4) by
+        double counting, Cauchy–Schwarz and Jensen; not assumed from the literature.
+    - source: "Menezes (2026), Corollary 1.2"
+      lean: "ErdosBox3D.erdos_box_3d_theta"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        z(n) = Theta(n^(11/4)), stated with explicit constants: there are c1, c2 > 0 with
+        c1 n^(11/4) <= z n <= c2 n^(11/4) for every n >= 1.
+    - source: "Menezes (2026), Corollary 4.1"
+      lean: "ErdosBox3D.erdos_box_3d_asymmetric"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every t >= 2 there are c1, c2 > 0 (c2 depending on t) with
+        c1 n^(11/4) <= zAsym t n <= c2 n^(11/4) for every n >= 1, where zAsym t n is
+        z(n, K_{2,2,t}^{(3)}).
+    - source: "Menezes (2026), Theorem 2.1 (i)-(iii)"
+      lean: "ErdosBox3D.CubicFrobenius.finite_difference_lines"
+      module: "ErdosBox3D.FiniteDifference"
+      status: "proved"
+      note: >-
+        Supporting result, not a compared declaration: for c = delta(s), (i) c != 0 and
+        Tr(c) = N(c); (ii) delta(t) = c if and only if tau(t) lies in tau(s) + c k;
+        (iii) delta(t) = lambda c with lambda in k^x forces lambda = 1. Stated for the abstract
+        structure ErdosBox3D.CubicFrobenius, with "lambda in k" written as
+        phi(lambda) = lambda.
+    - source: "Menezes (2026), Lemma 3.2"
+      lean: "ErdosBox3D.CubicFrobenius.coplanar"
+      module: "ErdosBox3D.FiniteDifference"
+      status: "proved"
+      note: >-
+        Supporting result, not a compared declaration: if the four points tau(Y_i + Z_j) lie in
+        a plane {x | Tr(x D) = rho} with D != 0, then their sum is 0 and the sum of the
+        E(Y_i, Z_j) is nonzero.
+    - source: "Menezes (2026), Construction 3.1"
+      lean: "ErdosBox3D.Edge, ErdosBox3D.edge_cubicFrobenius_iff, ErdosBox3D.isBoxFree_edge, ErdosBox3D.exists_boxFree_of_cubicFrobenius"
+      module: "ErdosBox3D.Construction"
+      status: "proved"
+      note: >-
+        Supporting results, not compared declarations: the edge relation (3.1) of H_q, its
+        box-freeness, and the count of q^11 edges on q^4 vertices per part.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib (in particular its finite-field library: GaloisField,
+  FiniteField.Extension and the explicit trace formula), and the PalomarTemplate starter
+  repository.

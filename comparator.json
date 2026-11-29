@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosBox3D.erdos_box_3d_construction",
+    "ErdosBox3D.erdos_box_3d_lower_bound",
+    "ErdosBox3D.erdos_box_3d_upper_bound",
+    "ErdosBox3D.erdos_box_3d_theta",
+    "ErdosBox3D.erdos_box_3d_asymmetric"
+  ],
+  "definition_names": [
+    "ErdosBox3D.IsBoxFree",
+    "ErdosBox3D.IsAsymBoxFree",
+    "ErdosBox3D.z",
+    "ErdosBox3D.zAsym"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
